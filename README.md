@@ -1,4 +1,4 @@
-# appunti-lezioni-kit
+# note-e-tarallia
 
 Skill per [OpenCode](https://opencode.ai) che trasforma le fonti di una lezione universitaria (slide PDF, appunti d'aula, trascrizione audio, libro di testo) in una **nota Obsidian da studio**, in italiano, fedele alla fonte.
 
