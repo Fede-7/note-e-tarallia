@@ -1,4 +1,6 @@
-# note-e-tarallia
+# automatic-notes
+
+*La skill che ti scrive da sé gli appunti da studiare — «note-e-tarallia», perché mentre tu ripassi loro sono già pronte.*
 
 Skill per [OpenCode](https://opencode.ai) che trasforma le fonti di una lezione universitaria (slide PDF, appunti d'aula, trascrizione audio, libro di testo) in una **nota Obsidian da studio**, in italiano, fedele alla fonte.
 
