@@ -1,15 +1,15 @@
 ---
 name: appunti-lezioni
-description: Trasforma le fonti di una lezione universitaria (slide PDF, appunti d'aula, trascrizione audio già in testo, libro di testo) in una nota Obsidian da studio, con sintassi Obsidian-to-LaTeX (callout, note a piè di pagina, formule, diagrammi mermaid/tikz, immagini ritagliate dal PDF). Usala quando l'utente chiede "appunti della lezione", "crea la nota da queste slide" o fornisce slide/trascrizione/libro per una lezione.
+description: Trasforma le fonti di una lezione universitaria (slide PDF, appunti d'aula, trascrizione audio già in testo, libro di testo) in una nota Obsidian da studio, con sintassi Obsidian-to-LaTeX (callout, note a piè di pagina, formule, diagrammi mermaid/tikz, immagini ritagliate dal PDF). Usala quando l'utente chiede "appunti della lezione", "crea la nota da queste slide" o fornisce slide/trascrizione/libro per una lezione. Per appunti completi di un intero corso da scheda di insegnamento usa la modalità `corso`.
 ---
 
 # Appunti di lezione (Obsidian-to-LaTeX)
 
 Obiettivo: una nota `lezione-NN-<tema>.md` con il 99,9% delle informazioni delle fonti, scritta per uno studente che incontra la materia per la prima volta. Il libro serve solo a verificare.
 
-**Modalità** (parametro `modalita`, se l'utente non la dichiara vale `studio`): `studio` = la nota è anche un testo da cui studiare per l'esame, con prequestion, prompt di auto-spiegazione, domande di recupero e risposte (vedi `references/struttura-studio.md`); `fedele` = solo teoria, senza aiuti allo studio.
+**Modalità** (parametro `modalita`, se l'utente non la dichiara vale `studio`): `studio` = la nota è anche un testo da cui studiare per l'esame, con prequestion, prompt di auto-spiegazione, domande di recupero e risposte (vedi `references/struttura-studio.md`); `fedele` = solo teoria, senza aiuti allo studio; `corso` = appunti completi di un intero corso (un file per capitolo, copertura della scheda voce per voce, template in `references/struttura-corso.md`); in `corso` l'unità è il capitolo, non la lezione, e `NN`/`--lezione` non si usano.
 
-`<SKILL_DIR>` = cartella di questa skill. Prima di scrivere leggi `references/sintassi-o2l.md`, `references/esempio.md` e `references/esempio-2.md`: imita la forma. In modalità `studio` leggi anche `references/struttura-studio.md`.
+`<SKILL_DIR>` = cartella di questa skill. Prima di scrivere leggi `references/sintassi-o2l.md`, `references/esempio.md` e `references/esempio-2.md`: imita la forma. In modalità `studio` leggi anche `references/struttura-studio.md`; in modalità `corso` leggi anche `references/struttura-corso.md`.
 
 ## Regole di lavoro (modello locale)
 
@@ -38,6 +38,7 @@ Obiettivo: una nota `lezione-NN-<tema>.md` con il 99,9% delle informazioni delle
 9. Assemblaggio: `python3 <SKILL_DIR>/scripts/assembla.py --frammenti .../out --lezione NN --titolo "Titolo" --tema slug-tema --dest <CARTELLA_OUTPUT>/Lezioni [--domande .../domande.md]` (passa `--domande` solo se il file ha contenuto). Rinumera le note, crea `# Lezione NN Titolo` e la sezione finale «Verifiche e domande al professore».
 10. Verifica (sotto). Se un criterio fallisce correggi il frammento e riassembla (verrà creato `-v2`: la nota buona è l'ultima versione; non cancellare le precedenti). Massimo 2 tentativi per criterio, poi fermati e riporta l'errore verbatim.
 11. Memoria: `memoria.py registra --out <CARTELLA_OUTPUT> --lezione NN --file <nota> --note N --immagini T/S --diagrammi D --contrasti C`.
+12. PDF opzionale: se l'utente lo chiede, compila col progetto hub `~/Scrivania/ed/Uni/Rust Latex-Compiler/` (o2l-docker.sh; per tutti i progetti `build-o2l.sh`). La cartella progetto ha `.env` con `OBSIDIAN_NOTES_DIR` e le risorse comuni in symlink sotto `shared/` (latex, fonts, cover): nessuna copia di `.cls`/font nelle cartelle progetto. In modalità `corso` il `main.tex` del corso sta nel progetto hub con `\part{}` e `\input{chapters/...}`, build senza `--auto-chapters`.
 
 ## Stile (studente al primo approccio)
 
